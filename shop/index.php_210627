@@ -1,0 +1,169 @@
+<?php
+include_once('./_common.php');
+
+if (G5_IS_MOBILE) {
+    include_once(G5_THEME_MSHOP_PATH.'/index.php');
+    return;
+}
+
+define("_INDEX_", TRUE);
+
+include_once(G5_THEME_SHOP_PATH.'/shop.head.php');
+?>
+
+<!-- 메인이미지 시작 { -->
+<?php echo display_banner('메인', 'mainbanner.10.skin.php'); ?>
+<div id="main_visual" class="none">
+	<ul>
+		<li class="visual_01">
+			<div class="visual_inner">
+				<div class="visual_text">
+					<h2>내손에 감성 그대로<span>전하는 모바일 청첩장</apsn></h2>
+					<p>인생에 한번 뿐인 소중한 날을 위해,<br/>정성이 담긴 모바일 청첩장을 만나보세요.</p>
+					<a class="go_button">MORE</a>
+				</div>
+				<div class="visual_img">
+					<img src="/theme/cosmetic/img/main_img.png" alt="메인이미지"/>
+				</div>
+			</div>
+		</li>
+	</ul>
+</div>
+<!-- } 메인이미지 끝 -->
+
+<!-- 추천하는 시작 { -->
+<section id="best_item">
+	<h2 class="sw_title">스윗카드에서 추천하는 청첩장</h2>
+	<ul>
+	<li>
+		<a href="">
+		<div class="img_box">
+			<span><img src="/theme/cosmetic/img/item_img.png" alt=""/></span>
+		</div>
+		<div class="price_box">
+			<p>M- invitation B</p>
+			<span class="price">150,600원</span><span class="sale">30%</span class="unmea"><span>(300ea)</span>
+		</div>
+		</a>
+	</li>
+	</ul>
+</section>
+<!-- } 추천하는 끝 -->
+ <?php if($default['de_type4_list_use']) { ?>
+<!-- 인기상품 시작 { -->
+<section class="sct_wrap sct_best">
+    <h2><a href="<?php echo G5_SHOP_URL; ?>/listtype.php?type=4">인기상품</a></h2>
+    <?php
+    $list = new item_list();
+    $list->set_type(4);
+    $list->set_view('it_id', false);
+    $list->set_view('it_name', true);
+    $list->set_view('it_basic', false);
+    $list->set_view('it_cust_price', false);
+    $list->set_view('it_price', true);
+    $list->set_view('it_icon', false);
+    $list->set_view('sns', false);
+    echo $list->run();
+    ?>
+</section>
+<!-- } 인기상품 끝 -->
+<?php } ?>
+
+<?php echo display_banner( '왼쪽'); ?>
+
+<?php if($default['de_type3_list_use']) { ?>
+<!-- 최신상품 시작 { -->
+<section class="sct_wrap">
+    <h2><a href="<?php echo G5_SHOP_URL; ?>/listtype.php?type=3">최신상품</a></h2>
+    <?php
+    $list = new item_list();
+    $list->set_type(3);
+    $list->set_view('it_id', false);
+    $list->set_view('it_name', true);
+    $list->set_view('it_basic', true);
+    $list->set_view('it_cust_price', true);
+    $list->set_view('it_price', true);
+    $list->set_view('it_icon', true);
+    $list->set_view('sns', true);
+    echo $list->run();
+    ?>
+</section>
+<!-- } 최신상품 끝 -->
+<?php } ?>
+
+
+<div class="idx_prd_wr">
+    <div class="idx_prd">
+
+        <?php if($default['de_type1_list_use']) { ?>
+        <!-- 히트상품 시작 { -->
+        <section class="sct_wrap">
+            <h2><a href="<?php echo G5_SHOP_URL; ?>/listtype.php?type=1">히트상품</a></h2>
+            <?php
+            $list = new item_list();
+            $list->set_type(1);
+            $list->set_view('it_img', true);
+            $list->set_view('it_id', false);
+            $list->set_view('it_name', true);
+            $list->set_view('it_basic', true);
+            $list->set_view('it_cust_price', true);
+            $list->set_view('it_price', true);
+            $list->set_view('it_icon', true);
+            $list->set_view('sns', true);
+            echo $list->run();
+            ?>
+        </section>
+        <!-- } 히트상품 끝 -->
+        <?php } ?>
+
+        <?php if($default['de_type2_list_use']) { ?>
+        <!-- 추천상품 시작 { -->
+        <section class="sct_wrap">
+            <h2><a href="<?php echo G5_SHOP_URL; ?>/listtype.php?type=2">추천상품</a></h2>
+            <?php
+            $list = new item_list();
+            $list->set_type(2);
+            $list->set_view('it_id', false);
+            $list->set_view('it_name', true);
+            $list->set_view('it_basic', true);
+            $list->set_view('it_cust_price', true);
+            $list->set_view('it_price', true);
+            $list->set_view('it_icon', true);
+            $list->set_view('sns', true);
+            echo $list->run();
+            ?>
+        </section>
+        <!-- } 추천상품 끝 -->
+        <?php } ?>
+
+        <?php if($default['de_type5_list_use']) { ?>
+        <!-- 할인상품 시작 { -->
+        <section class="sct_wrap">
+            <h2><a href="<?php echo G5_SHOP_URL; ?>/listtype.php?type=5">할인상품</a></h2>
+            <?php
+            $list = new item_list();
+            $list->set_type(5);
+            $list->set_view('it_id', false);
+            $list->set_view('it_name', true);
+            $list->set_view('it_basic', true);
+            $list->set_view('it_cust_price', true);
+            $list->set_view('it_price', true);
+            $list->set_view('it_icon', true);
+            $list->set_view('sns', true);
+            echo $list->run();
+            ?>
+        </section>
+        <!-- } 할인상품 끝 -->
+        <?php } ?>
+    </div>
+</div>
+
+<?php include_once(G5_SHOP_SKIN_PATH.'/boxevent.skin.php'); // 이벤트 ?>
+
+<script>
+$("#container").removeClass("container").addClass("idx-container");
+</script>
+
+<?php
+include_once(G5_THEME_SHOP_PATH.'/shop.tail.php');
+?>
