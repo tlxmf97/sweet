@@ -1,0 +1,4 @@
+<?php 
+
+?>
+<script src="js/common.js" type="text/javascript"></script>
